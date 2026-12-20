@@ -1,0 +1,46 @@
+textarea{width:100%;padding:11px;font-size:16px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--tx);font-family:inherit;resize:vertical}
+.exl{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mu)}
+.pday{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;margin:10px 0;box-shadow:var(--sh)}
+.pday.today{background:var(--ac2);color:var(--ink)}.pday.today .meta{color:var(--ink)}
+.pdh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.pdh b{flex:1;font-family:var(--tw)}
+.pday .prow{align-items:center}.pday .prow input[type=checkbox]{margin:0}
+.shr{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;margin:8px 0}
+.shr span{flex:1;font-weight:700}.shr em{font-style:normal;color:var(--mu);font-size:13px}.shr.done span{text-decoration:line-through;opacity:.5}
+.stb{width:74px}
+html[data-style=paper] body{font-family:"Palatino","Baskerville","DejaVu Serif",Georgia,serif}
+html[data-style=paper] h1,html[data-style=paper] h2,html[data-style=paper] .top,html[data-style=paper] .tabs button,html[data-style=paper] label,html[data-style=paper] .goal b,html[data-style=paper] .empty{font-family:"Baskerville","Palatino","DejaVu Serif",Georgia,serif}
+html[data-style=paper] h1{text-shadow:none;font-style:italic;font-weight:600;letter-spacing:.5px}
+html[data-style=paper] header::before{content:"";display:block;height:20px;margin:0 auto 4px;max-width:200px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'><g fill='none' stroke='%23f8efd9' stroke-width='1.4' stroke-linecap='round'><path d='M4 10 C14 0 24 0 30 10 S46 20 56 10'/><path d='M116 10 C106 0 96 0 90 10 S74 20 64 10'/><path d='M56 10 C58 4 62 4 64 10 C62 16 58 16 56 10Z'/></g></svg>") center/contain no-repeat}
+html[data-style=paper] header::after{display:none}
+html[data-style=paper] header{background-image:none;border:0;border-bottom:4px double #d9b36c;border-radius:0}
+html[data-style=paper] .card,html[data-style=paper] .pill,html[data-style=paper] .goal,html[data-style=paper] .tl,html[data-style=paper] .tabs,html[data-style=paper] .seg,html[data-style=paper] .add,html[data-style=paper] .chart,html[data-style=paper] .pday{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;border-radius:4px}
+html[data-style=paper] .card,html[data-style=paper] .pill,html[data-style=paper] .goal,html[data-style=paper] .pday{margin-left:4px;margin-right:4px}
+html[data-style=paper] .tabs{border-radius:6px}html[data-style=paper] .tabs button.on{border-radius:3px}
+html[data-style=paper] h2::before{content:"\2766"}html[data-style=paper] h2::after{border-top:1px solid var(--ink);opacity:.5}
+html[data-style=paper] body::after{opacity:.14}
+html[data-style=paper] *:not(.sw){box-shadow:none}
+html[data-style=victorian] body{font-family:"Palatino","Baskerville","DejaVu Serif",Georgia,serif}
+html[data-style=victorian] h1,html[data-style=victorian] h2,html[data-style=victorian] .top,html[data-style=victorian] .tabs button,html[data-style=victorian] label,html[data-style=victorian] .goal b,html[data-style=victorian] .empty{font-family:"Baskerville","Palatino","DejaVu Serif",Georgia,serif}
+html[data-style=victorian] h1{text-shadow:none;font-style:italic;font-weight:600;letter-spacing:.5px}
+html[data-style=victorian] header::before{content:"";display:block;height:20px;margin:0 auto 4px;max-width:200px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'><g fill='none' stroke='%23c9a24d' stroke-width='1.4' stroke-linecap='round'><path d='M4 10 C14 0 24 0 30 10 S46 20 56 10'/><path d='M116 10 C106 0 96 0 90 10 S74 20 64 10'/><path d='M56 10 C58 4 62 4 64 10 C62 16 58 16 56 10Z'/></g></svg>") center/contain no-repeat}
+html[data-style=victorian] header::after{display:none}
+html[data-style=victorian] header{background-image:none;border:0;border-bottom:3px double #c9a24d;border-radius:0 0 50% 50% / 0 0 18px 18px}
+html[data-style=victorian] .card,html[data-style=victorian] .pill,html[data-style=victorian] .goal,html[data-style=victorian] .tl,html[data-style=victorian] .tabs,html[data-style=victorian] .seg,html[data-style=victorian] .add,html[data-style=victorian] .chart,html[data-style=victorian] .pday{border:2px double #c9a24d;border-radius:10px}
+html[data-style=victorian] h2{color:#c9a24d;opacity:1}html[data-style=victorian] h2::before{content:"\269C"}html[data-style=victorian] h2::after{border-top:1px solid #c9a24d;opacity:.6}
+html[data-style=victorian] .gear,html[data-style=victorian] .coin,html[data-style=victorian] .nav button,html[data-style=victorian] #tdy{background:var(--ac);color:var(--on);border:1px solid #c9a24d}
+html[data-style=victorian] body::after{opacity:.12;mix-blend-mode:screen}
+html[data-style=victorian] .pill.ok,html[data-style=victorian] .seg button.on,html[data-style=victorian] .tabs button.on,html[data-style=victorian] .chip.on,html[data-style=victorian] .shop button,html[data-style=victorian] .toast,html[data-style=victorian] .tray.hot,html[data-style=victorian] .wd.today,html[data-style=victorian] .pick.on,html[data-style=victorian] input[type=checkbox]:checked::after{color:#2d1b24}
+html[data-style=victorian] .pill.ok small{color:#2d1b24}
+html[data-style=victorian] *:not(.sw){box-shadow:none}
+html[data-style=nouveau] body{font-family:"Palatino","Baskerville","DejaVu Serif",Georgia,serif}
+html[data-style=nouveau] h1,html[data-style=nouveau] h2,html[data-style=nouveau] .top,html[data-style=nouveau] .tabs button,html[data-style=nouveau] label,html[data-style=nouveau] .goal b,html[data-style=nouveau] .empty{font-family:"Baskerville","Palatino","DejaVu Serif",Georgia,serif}
+html[data-style=nouveau] h1{text-shadow:none;font-style:italic;font-weight:600;letter-spacing:.5px}
+html[data-style=nouveau] header::before{content:"";display:block;height:20px;margin:0 auto 4px;max-width:200px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'><g fill='none' stroke='%23fbf5e6' stroke-width='1.4' stroke-linecap='round'><path d='M4 10 C14 0 24 0 30 10 S46 20 56 10'/><path d='M116 10 C106 0 96 0 90 10 S74 20 64 10'/><path d='M56 10 C58 4 62 4 64 10 C62 16 58 16 56 10Z'/></g></svg>") center/contain no-repeat}
+html[data-style=nouveau] header::after{display:none}
+html[data-style=nouveau] header{background-image:none;border:0;border-radius:0 0 50% 50% / 0 0 36px 36px;padding-bottom:28px}
+html[data-style=nouveau] .card,html[data-style=nouveau] .pill,html[data-style=nouveau] .goal,html[data-style=nouveau] .tl,html[data-style=nouveau] .tabs,html[data-style=nouveau] .seg,html[data-style=nouveau] .add,html[data-style=nouveau] .chart,html[data-style=nouveau] .pday{border:1.5px solid var(--ink);border-radius:26px 8px 26px 8px}
+html[data-style=nouveau] .tabs{border-radius:30px}html[data-style=nouveau] .tabs button{border-radius:20px}
+html[data-style=nouveau] .card{padding:14px 16px}
+html[data-style=nouveau] h2::before{content:"\273F";color:var(--ac3)}html[data-style=nouveau] h2::after{border-top:1.5px solid var(--ink);opacity:.35}
+html[data-style=nouveau] body::after{opacity:.06}
+html[data-style=nouveau] *:not(.sw){box-shadow:none}

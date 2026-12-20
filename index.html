@@ -7,6 +7,7 @@
 <title>Planer</title>
 <link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="extra.css?v=6">
+<link rel="stylesheet" href="extra2.css?v=7">
 </head><body>
 <header><div class="top"><span>&#10022; Planer</span><button class="coin" onclick="openPts()">&#129689; <b id="bal">0</b></button><button class="gear" onclick="openS()">&#9881;</button></div>
 <div class="nav"><button id="prev" onclick="shift(-1)">&#8249;</button>
@@ -31,7 +32,8 @@
 <div id="r_len"><label>L&auml;nge in Minuten</label><input id="f_len" type="number" min="1" inputmode="numeric" placeholder="z.B. 20"></div>
 <div id="r_c"><label id="c_lab">Kategorie</label><select id="f_c"></select></div>
 <label>Notiz (optional)</label><input id="f_n" placeholder="z.B. 3 x 12 Wiederholungen">
-<div id="r_r"><label>Wiederholen</label><select id="f_r"><option value="">Nie</option><option value="d">T&auml;glich</option><option value="w">W&ouml;chentlich</option></select></div>
+<div id="r_r"><label>Wiederholen</label><select id="f_r" onchange="wdShow()"><option value="">Nie</option><option value="d">T&auml;glich</option><option value="w">W&ouml;chentlich</option></select></div>
+<div id="r_days" style="display:none"><label>Wochentage</label><div class="chips" id="wd_chips"></div></div>
 <div class="btns"><button onclick="d.close()">Abbrechen</button><button id="f_del" class="danger" onclick="delCur()">L&ouml;schen</button><button class="ok" onclick="save()">Speichern</button></div>
 </form></dialog>
 <dialog id="dc"><form method="dialog" onsubmit="return false">
@@ -55,7 +57,8 @@
 </form></dialog>
 <dialog id="ds"><form method="dialog" onsubmit="return false">
 <h1 style="font-size:19px">Einstellungen</h1>
-<label>Design</label><div id="sws"></div>
+<label>Stil</label><div id="stbox"></div>
+<label>Farben (Stil Retro)</label><div id="sws"></div>
 <label>Pille: geplante Uhrzeit</label><input type="time" id="s_t" onchange="savePill()">
 <div class="row"><div><label>Max. Punkte</label><input type="number" id="s_m" min="1" inputmode="numeric" onchange="savePill()"></div><div><label>Abzug pro Stunde</label><input type="number" id="s_s" min="0" inputmode="numeric" onchange="savePill()"></div></div>
 <div class="note">Bis 59 Minuten nach der geplanten Zeit gibt es die vollen Punkte, danach f&uuml;r jede volle Stunde Versp&auml;tung den Abzug, h&ouml;chstens aber -10. Wird die Pille bis zum n&auml;chsten Tag gar nicht eingetragen, gibt es -10. Die Punkte sind nur ein Spiel: Nimm die Pille immer, auch wenn du sp&auml;t dran bist, und beachte bei Versp&auml;tung die Packungsbeilage.</div>
@@ -71,6 +74,21 @@
 <div id="ptbody"></div>
 <div class="btns"><button onclick="$('dpt').close()">Schlie&szlig;en</button></div>
 </form></dialog>
+<dialog id="dcw"><form method="dialog" onsubmit="return false">
+<h1 style="font-size:19px">Eigenes Workout</h1>
+<label>Name</label><input id="cw_n" placeholder="z.B. Mein Bauch-Mix">
+<label>Kategorie</label><select id="cw_c"></select>
+<label>Dauer in Minuten (optional)</label><input id="cw_m" type="number" min="1" inputmode="numeric" placeholder="z.B. 15">
+<label>&Uuml;bungen (eine pro Zeile)</label><textarea id="cw_x" rows="6" placeholder="Planks 45 Sek&#10;Squats 3 x 12&#10;Mountain Climbers 30 Sek"></textarea>
+<div class="btns"><button onclick="$('dcw').close()">Abbrechen</button><button id="cw_del" class="danger" onclick="delCW()">L&ouml;schen</button><button class="ok" onclick="saveCW()">Speichern</button></div>
+</form></dialog>
+<dialog id="dwp"><form method="dialog" onsubmit="return false">
+<h1 id="wp_t" style="font-size:19px">Workouts</h1>
+<label>In der gew&uuml;nschten Reihenfolge antippen</label>
+<div id="wp_pick" style="max-height:50vh;overflow:auto"></div>
+<div class="btns"><button onclick="$('dwp').close()">Abbrechen</button><button class="ok" onclick="saveWP()">Speichern</button></div>
+</form></dialog>
 <script src="app.js?v=5"></script>
 <script src="features.js?v=6"></script>
+<script src="features2.js?v=7"></script>
 </body></html>
