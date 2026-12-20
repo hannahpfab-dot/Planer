@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planer">
+<meta name="theme-color" content="#4f46e5">
+<title>Tagesplaner</title>
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--tx:#1b1b2f;--mu:#777;--ac:#4f46e5;--bd:#e3e4ef}
+@media(prefers-color-scheme:dark){:root{--bg:#10101a;--card:#1c1c2b;--tx:#f0f0fa;--mu:#9a9ab0;--bd:#2d2d42}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 90px}
+header{padding:16px;text-align:center}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:600px;margin:auto}
+.nav button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;font-size:20px;width:44px;height:44px}
+h1{font-size:20px;margin:0}small{color:var(--mu)}
+main{max-width:600px;margin:auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.card.done .t{text-decoration:line-through;opacity:.5}
+.card input[type=checkbox]{width:24px;height:24px;margin-top:2px;accent-color:var(--ac)}
+.body{flex:1;min-width:0}.t{font-weight:600;word-break:break-word}
+.meta{font-size:13px;color:var(--mu);margin-top:2px}
+.tag{display:inline-block;background:var(--ac);color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;margin-right:6px}
+.vid{display:block;position:relative;margin-top:8px;border-radius:12px;overflow:hidden}
+.vid img{width:100%;display:block}
+.vid span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;background:rgba(0,0,0,.25)}
+.link{display:inline-block;margin-top:6px;color:var(--ac)}
+.del{background:none;border:0;font-size:20px;color:var(--mu)}
+.empty{text-align:center;color:var(--mu);margin-top:40px}
+#fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:30px;border:0;background:var(--ac);color:#fff;font-size:32px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--tx);width:92%;max-width:480px;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btns{display:flex;gap:8px;margin-top:16px}.btns button{flex:1;padding:12px;border-radius:12px;border:0;font-size:16px;background:var(--bd);color:var(--tx)}
+.btns .ok{background:var(--ac);color:#fff}
+</style></head><body>
+<header><div class="nav"><button onclick="shift(-1)">‹</button>
+<div><h1 id="title"></h1><small id="sub"></small></div>
+<button onclick="shift(1)">›</button></div>
+<button onclick="today()" style="margin-top:8px;border:0;background:none;color:var(--ac);font-size:15px">Heute</button></header>
+<main id="list"></main>
+<button id="fab" onclick="openD()">+</button>
+<dialog id="d"><form method="dialog" onsubmit="return false">
+<label>Titel</label><input id="f_t" placeholder="z.B. Mathe lernen / Workout">
+<div class="row"><div><label>Datum</label><input type="date" id="f_d"></div>
+<div><label>Uhrzeit (optional)</label><input type="time" id="f_h"></div></div>
+<label>Kategorie</label><select id="f_c"><option>Lernen</option><option>Workout</option><option>Termin</option><option>Sonstiges</option></select>
+<label>YouTube- oder anderer Link (optional)</label><input id="f_l" type="url" placeholder="https://youtube.com/...">
+<label>Wiederholen</label><select id="f_r"><option value="">Nie</option><option value="d">Täglich</option><option value="w">Wöchentlich</option></select>
+<div class="btns"><button onclick="d.close()">Abbrechen</button><button class="ok" onclick="save()">Speichern</button></div>
+</form></dialog>
+<script>
+const $=id=>document.getElementById(id),d=$('d');
+let items=JSON.parse(localStorage.getItem('items')||'[]');
+let cur=new Date();
+const iso=x=>{const z=new Date(x);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const put=()=>localStorage.setItem('items',JSON.stringify(items));
+function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:null}
+function shift(n){cur.setDate(cur.getDate()+n);render()}
+function today(){cur=new Date();render()}
+function occurs(i,day){if(i.date===day)return true;if(day<i.date)return false;
+ const a=new Date(i.date),b=new Date(day),diff=Math.round((b-a)/864e5);
+ return i.rep==='d'||(i.rep==='w'&&diff%7===0)}
+function openD(){$('f_t').value='';$('f_d').value=iso(cur);$('f_h').value='';$('f_l').value='';$('f_r').value='';d.showModal()}
+function save(){const t=$('f_t').value.trim();if(!t)return;
+ items.push({id:Date.now(),title:t,date:$('f_d').value||iso(cur),time:$('f_h').value,cat:$('f_c').value,link:$('f_l').value.trim(),rep:$('f_r').value,done:{}});
+ put();d.close();render()}
+function tog(id){const i=items.find(x=>x.id===id),k=iso(cur);i.done[k]=!i.done[k];put();render()}
+function del(id){if(confirm('Löschen?')){items=items.filter(x=>x.id!==id);put();render()}}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){const day=iso(cur);
+ $('title').textContent=cur.toLocaleDateString('de-DE',{weekday:'long'});
+ $('sub').textContent=cur.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+ const l=items.filter(i=>occurs(i,day)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+ $('list').innerHTML=l.length?l.map(i=>{const id=i.link?ytId(i.link):null,ok=i.done[day];
+  const media=i.link?(id?`<a class="vid" href="${esc(i.link)}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${id}/mqdefault.jpg" alt="Video"><span>▶</span></a>`:`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener">🔗 Link öffnen</a>`):'';
+  return `<div class="card ${ok?'done':''}"><input type="checkbox" ${ok?'checked':''} onchange="tog(${i.id})"><div class="body"><div class="t">${esc(i.title)}</div><div class="meta"><span class="tag">${i.cat}</span>${i.time?'🕒 '+i.time:''}${i.rep?' 🔁':''}</div>${media}</div><button class="del" onclick="del(${i.id})">🗑</button></div>`}).join('')
+ :'<div class="empty">Nichts geplant.<br>Tippe auf + für eine neue Aufgabe.</div>'}
+render();
+</script></body></html>
