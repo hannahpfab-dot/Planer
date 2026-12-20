@@ -8,39 +8,47 @@
 <style>
 :root{--bg:#f4f5fb;--card:#fff;--tx:#1b1b2f;--mu:#777;--ac:#4f46e5;--bd:#e3e4ef}
 @media(prefers-color-scheme:dark){:root{--bg:#10101a;--card:#1c1c2b;--tx:#f0f0fa;--mu:#9a9ab0;--bd:#2d2d42}}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 150px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 100px}
 header{padding:16px;text-align:center}
 .nav{display:flex;align-items:center;justify-content:space-between;max-width:600px;margin:auto}
 .nav button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;font-size:20px;width:44px;height:44px}
 h1{font-size:20px;margin:0}small{color:var(--mu)}
 main{max-width:600px;margin:auto;padding:0 12px}
 h2{font-size:14px;color:var(--mu);margin:18px 4px 0;text-transform:uppercase}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.add{width:100%;padding:13px;border:0;border-radius:14px;background:var(--ac);color:#fff;font-size:16px;font-weight:600}
+.two{display:flex;gap:8px}.two .add:last-child{background:var(--card);color:var(--ac);border:1px solid var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--bd);border-radius:16px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
 .card.done .t{text-decoration:line-through;opacity:.5}
 .card input[type=checkbox]{width:24px;height:24px;margin-top:2px;accent-color:var(--ac)}
 .body{flex:1;min-width:0}.t{font-weight:600;word-break:break-word}
-.meta{font-size:13px;color:var(--mu);margin-top:2px}
-.vid{display:block;position:relative;margin-top:8px;border-radius:12px;overflow:hidden}
+.meta{font-size:13px;color:var(--mu);margin-top:3px}
+.tag{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;margin-right:4px}
+.vid{display:block;position:relative;margin-top:8px;border-radius:12px;overflow:hidden;background:#000}
 .vid img{width:100%;display:block}
 .vid span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;background:rgba(0,0,0,.25)}
+.vid em{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-style:normal;font-size:12px;padding:2px 8px;border-radius:8px}
 .link{display:inline-block;margin-top:6px;color:var(--ac)}
 .del{background:none;border:0;font-size:20px;color:var(--mu)}
-.empty{text-align:center;color:var(--mu);margin-top:40px}
+.empty{text-align:center;color:var(--mu);margin-top:30px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
 .cal .h{text-align:center;font-size:12px;color:var(--mu)}
 .cal button{aspect-ratio:1;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:15px;padding:2px}
 .cal button.today{border:2px solid var(--ac)}
 .cal button.x{visibility:hidden}
-.dots{display:block;font-size:9px;line-height:9px;height:10px}
+.dots{display:flex;justify-content:center;gap:2px;height:8px;margin-top:2px}
+.dots i,.chip i{display:inline-block;width:7px;height:7px;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:6px 10px;font-size:14px;display:flex;align-items:center;gap:6px}
+.chip i{width:12px;height:12px}.chip b{color:var(--mu);padding-left:4px}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{flex:1;border:0;background:none;color:var(--mu);padding:8px 0;font-size:11px}
 .tabs button b{display:block;font-size:22px;font-weight:400}
 .tabs button.on{color:var(--ac)}
-#fab{position:fixed;right:20px;bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:28px;border:0;background:var(--ac);color:#fff;font-size:32px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--tx);width:92%;max-width:480px;padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
 input,select{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+input[type=color]{height:48px;padding:4px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .btns{display:flex;gap:8px;margin-top:16px}.btns button{flex:1;padding:12px;border-radius:12px;border:0;font-size:16px;background:var(--bd);color:var(--tx)}
 .btns .ok{background:var(--ac);color:#fff}
@@ -50,7 +58,6 @@ input,select{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1p
 <button id="next" onclick="shift(1)">&#8250;</button></div>
 <button id="tdy" onclick="today()" style="margin-top:8px;border:0;background:none;color:var(--ac);font-size:15px">Heute</button></header>
 <main id="list"></main>
-<button id="fab" onclick="openD()">+</button>
 <nav class="tabs" id="tabs">
 <button data-t="plan" onclick="go('plan')"><b>&#128337;</b>Tagesplan</button>
 <button data-t="todo" onclick="go('todo')"><b>&#9989;</b>To-dos</button>
@@ -58,24 +65,39 @@ input,select{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1p
 <button data-t="cal" onclick="go('cal')"><b>&#128197;</b>Kalender</button>
 </nav>
 <dialog id="d"><form method="dialog" onsubmit="return false">
-<label>Art</label><select id="f_y"><option value="todo">To-do</option><option value="workout">Workout</option><option value="plan">Termin / Tagesplan</option></select>
+<h1 id="dt" style="font-size:18px"></h1>
 <label>Titel</label><input id="f_t" placeholder="z.B. Mathe lernen / Beine Workout">
+<div id="r_l"><label>YouTube-Link</label><input id="f_l" type="url" placeholder="https://youtube.com/..."></div>
 <div class="row"><div><label>Datum</label><input type="date" id="f_d"></div>
-<div><label>Uhrzeit</label><input type="time" id="f_h"></div></div>
-<label>YouTube- oder anderer Link (optional)</label><input id="f_l" type="url" placeholder="https://youtube.com/...">
+<div id="r_h"><label>Uhrzeit</label><input type="time" id="f_h"></div></div>
+<div id="r_len"><label>L&auml;nge in Minuten</label><input id="f_len" type="number" min="1" inputmode="numeric" placeholder="z.B. 20"></div>
+<label>Kategorie</label><select id="f_c"></select>
 <label>Notiz (optional)</label><input id="f_n" placeholder="z.B. 3 x 12 Wiederholungen">
-<label>Wiederholen</label><select id="f_r"><option value="">Nie</option><option value="d">T&auml;glich</option><option value="w">W&ouml;chentlich</option></select>
+<div id="r_r"><label>Wiederholen</label><select id="f_r"><option value="">Nie</option><option value="d">T&auml;glich</option><option value="w">W&ouml;chentlich</option></select></div>
 <div class="btns"><button onclick="d.close()">Abbrechen</button><button class="ok" onclick="save()">Speichern</button></div>
 </form></dialog>
+<dialog id="dc"><form method="dialog" onsubmit="return false">
+<h1 style="font-size:18px">Neue Kategorie</h1>
+<label>Name</label><input id="c_n" placeholder="z.B. Schule, Sport, Freunde">
+<label>Farbe</label><input id="c_c" type="color" value="#8b5cf6">
+<div class="btns"><button onclick="dc.close()">Abbrechen</button><button class="ok" onclick="saveC()">Speichern</button></div>
+</form></dialog>
 <script>
-const $=id=>document.getElementById(id),d=$('d');
+const $=id=>document.getElementById(id),d=$('d'),dc=$('dc');
+const DEF=[{id:'lernen',name:'Lernen',color:'#3b82f6'},{id:'sport',name:'Sport',color:'#22c55e'},{id:'termin',name:'Termin',color:'#ef4444'},{id:'sonstiges',name:'Sonstiges',color:'#f59e0b'}];
+let cats=JSON.parse(localStorage.getItem('cats')||'null')||DEF;
 let items=JSON.parse(localStorage.getItem('items')||'[]');
-items.forEach(i=>{if(!i.type){i.type=i.cat==='Workout'?'workout':(i.time?'plan':'todo');i.notes=i.notes||''}});
-let tab=localStorage.getItem('tab')||'plan',cur=new Date(),cm=new Date(),editId=null;cm.setDate(1);
+const OLD={lernen:'lernen',workout:'sport',termin:'termin'};
+items.forEach(i=>{if(!i.type)i.type=(i.cat==='Workout'||i.link)?'workout':(i.time?'plan':'todo');
+ if(!i.cat||['Lernen','Workout','Termin','Sonstiges'].includes(i.cat))i.cat=OLD[String(i.cat||'').toLowerCase()]||(i.type==='workout'?'sport':'sonstiges');
+ i.notes=i.notes||'';i.len=i.len||'';i.done=i.done||{}});
+let tab=localStorage.getItem('tab')||'plan',cur=new Date(),cm=new Date(),editId=null,fType='plan';cm.setDate(1);
+const catOf=id=>cats.find(c=>c.id===id)||{name:'Ohne',color:'#9ca3af'};
 const iso=x=>{const z=new Date(x);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
-const put=()=>localStorage.setItem('items',JSON.stringify(items));
+const put=()=>{localStorage.setItem('items',JSON.stringify(items));localStorage.setItem('cats',JSON.stringify(cats))};
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON={todo:'&#9989;',workout:'&#128170;',plan:'&#128197;'};
+const NAME={todo:'To-do',workout:'Workout',plan:'Termin'};
 function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:null}
 function go(t){tab=t;localStorage.setItem('tab',t);render()}
 function shift(n){if(tab==='cal'){cm.setMonth(cm.getMonth()+n)}else{cur.setDate(cur.getDate()+n)}render()}
@@ -84,23 +106,35 @@ function occurs(i,day){if(!i.date)return false;if(i.date===day)return true;if(da
  const diff=Math.round((new Date(day)-new Date(i.date))/864e5);
  return i.rep==='d'||(i.rep==='w'&&diff%7===0)}
 const key=(i,day)=>i.rep?day:(i.date||'x');
-function openD(i){editId=i?i.id:null;
- $('f_y').value=i?i.type:(tab==='workout'?'workout':tab==='todo'?'todo':'plan');
- $('f_t').value=i?i.title:'';$('f_d').value=i?(i.date||''):((tab==='plan'||tab==='cal')?iso(cur):'');
- $('f_h').value=i?(i.time||''):'';$('f_l').value=i?(i.link||''):'';$('f_n').value=i?(i.notes||''):'';$('f_r').value=i?(i.rep||''):'';d.showModal()}
-function edit(id){openD(items.find(x=>x.id===id))}
+const show=(id,b)=>{$(id).style.display=b?'':'none'};
+function openD(type,it){editId=it?it.id:null;fType=it?it.type:type;
+ const w=fType==='workout',p=fType!=='todo';
+ $('dt').textContent=(it?'Bearbeiten: ':'Neu: ')+NAME[fType];
+ show('r_l',w);show('r_len',w);show('r_h',p);show('r_r',p);
+ $('f_c').innerHTML=cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+ const dc0=fType==='workout'?'sport':fType==='plan'?'termin':'lernen';
+ $('f_c').value=it?it.cat:(cats.some(c=>c.id===dc0)?dc0:cats[0]?cats[0].id:'');
+ $('f_t').value=it?it.title:'';$('f_l').value=it?(it.link||''):'';$('f_len').value=it?(it.len||''):'';
+ $('f_d').value=it?(it.date||''):((fType==='plan'||w)?iso(cur):'');
+ $('f_h').value=it?(it.time||''):'';$('f_n').value=it?(it.notes||''):'';$('f_r').value=it?(it.rep||''):'';d.showModal()}
+function edit(id){openD(null,items.find(x=>x.id===id))}
 function save(){const t=$('f_t').value.trim();if(!t)return;
- const o={title:t,type:$('f_y').value,date:$('f_d').value,time:$('f_h').value,link:$('f_l').value.trim(),notes:$('f_n').value.trim(),rep:$('f_r').value};
- if(o.type==='plan'&&!o.date)o.date=iso(cur);
+ const w=fType==='workout',p=fType!=='todo';
+ const o={title:t,type:fType,date:$('f_d').value,time:p?$('f_h').value:'',link:w?$('f_l').value.trim():'',len:w?$('f_len').value:'',cat:$('f_c').value,notes:$('f_n').value.trim(),rep:p?$('f_r').value:''};
+ if(fType==='plan'&&!o.date)o.date=iso(cur);
  if(editId){Object.assign(items.find(x=>x.id===editId),o)}else{items.push(Object.assign({id:Date.now(),done:{}},o))}
  put();d.close();render()}
+function openC(){$('c_n').value='';dc.showModal()}
+function saveC(){const n=$('c_n').value.trim();if(!n)return;cats.push({id:'c'+Date.now(),name:n,color:$('c_c').value});put();dc.close();render()}
+function delC(id){if(confirm('Kategorie l\u00f6schen?')){cats=cats.filter(c=>c.id!==id);put();render()}}
 function tog(id,day){const i=items.find(x=>x.id===id),k=key(i,day);i.done[k]=!i.done[k];put();render()}
 function del(id){if(confirm('L\u00f6schen?')){items=items.filter(x=>x.id!==id);put();render()}}
-function card(i,day){const ok=!!i.done[key(i,day)],id=i.link?ytId(i.link):null;
- const m=i.link?(id?`<a class="vid" href="${esc(i.link)}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${id}/mqdefault.jpg" alt="Video"><span>&#9654;</span></a>`:`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener">&#128279; Link &ouml;ffnen</a>`):'';
- const meta=[i.time?'&#128338; '+i.time:'',(i.date&&tab!=='plan')?new Date(i.date).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'}):'',i.rep?'&#128257; '+(i.rep==='d'?'t&auml;glich':'w&ouml;chentlich'):''].filter(Boolean).join(' &middot; ');
- return `<div class="card ${ok?'done':''}"><input type="checkbox" ${ok?'checked':''} onchange="tog(${i.id},'${day}')"><div class="body"><div class="t" onclick="edit(${i.id})">${ICON[i.type]} ${esc(i.title)}</div><div class="meta">${meta}</div>${i.notes?`<div class="meta">${esc(i.notes)}</div>`:''}${m}</div><button class="del" onclick="del(${i.id})">&#128465;</button></div>`}
-const empty=t=>`<div class="empty">${t}<br>Tippe auf + f&uuml;r einen neuen Eintrag.</div>`;
+function card(i,day){const ok=!!i.done[key(i,day)],c=catOf(i.cat);let m='';
+ if(i.type==='workout'&&i.link){const id=ytId(i.link);
+  m=id?`<a class="vid" href="${esc(i.link)}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${id}/mqdefault.jpg" alt="Video"><span>&#9654;</span>${i.len?`<em>${esc(i.len)} Min</em>`:''}</a>`:`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener">&#128279; Link &ouml;ffnen</a>`}
+ const meta=[i.time?'&#128338; '+i.time:'',(i.date&&tab!=='plan')?new Date(i.date).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'}):'',(i.len&&i.type==='workout')?'&#9201; '+esc(i.len)+' Min':'',i.rep?'&#128257; '+(i.rep==='d'?'t&auml;glich':'w&ouml;chentlich'):''].filter(Boolean).join(' &middot; ');
+ return `<div class="card ${ok?'done':''}" style="border-left-color:${c.color}"><input type="checkbox" ${ok?'checked':''} onchange="tog(${i.id},'${day}')"><div class="body"><div class="t" onclick="edit(${i.id})">${ICON[i.type]} ${esc(i.title)}</div><div class="meta"><span class="tag" style="background:${c.color}">${esc(c.name)}</span>${meta}</div>${i.notes?`<div class="meta">${esc(i.notes)}</div>`:''}${m}</div><button class="del" onclick="del(${i.id})">&#128465;</button></div>`}
+const empty=t=>`<div class="empty">${t}</div>`;
 function render(){
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  const nav=tab==='plan'||tab==='cal';
@@ -110,23 +144,24 @@ function render(){
   $('title').textContent=cur.toLocaleDateString('de-DE',{weekday:'long'});
   $('sub').textContent=cur.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
   const l=items.filter(i=>occurs(i,day)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  h=l.length?l.map(i=>card(i,day)).join(''):empty('Heute ist noch nichts geplant.')}
+  h='<button class="add" onclick="openD(\'plan\')">+ Neuer Termin</button>'+(l.length?l.map(i=>card(i,day)).join(''):empty('F&uuml;r diesen Tag ist nichts geplant.'))}
  else if(tab==='todo'){$('title').textContent='To-dos';$('sub').textContent='Alles, was erledigt werden muss';
   const l=items.filter(i=>i.type==='todo').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
   const op=l.filter(i=>!i.done[key(i,tod)]),dn=l.filter(i=>i.done[key(i,tod)]);
-  h=l.length?(op.map(i=>card(i,tod)).join('')+(dn.length?'<h2>Erledigt</h2>'+dn.map(i=>card(i,tod)).join(''):'')):empty('Keine To-dos.')}
+  h='<button class="add" onclick="openD(\'todo\')">+ Neues To-do</button>'+(l.length?(op.map(i=>card(i,tod)).join('')+(dn.length?'<h2>Erledigt</h2>'+dn.map(i=>card(i,tod)).join(''):'')):empty('Keine To-dos.'))}
  else if(tab==='workout'){$('title').textContent='Workouts';$('sub').textContent='Tippe auf das Video zum Starten';
   const l=items.filter(i=>i.type==='workout').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
-  h=l.length?l.map(i=>card(i,tod)).join(''):empty('Noch keine Workouts.')}
+  h='<button class="add" onclick="openD(\'workout\')">+ Neues Workout-Video</button>'+(l.length?l.map(i=>card(i,tod)).join(''):empty('Noch keine Workouts.'))}
  else{const y=cm.getFullYear(),m=cm.getMonth();
   $('title').textContent=cm.toLocaleDateString('de-DE',{month:'long',year:'numeric'});$('sub').textContent='Tippe auf einen Tag';
   const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
-  h='<div class="cal">'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<div class="h">${x}</div>`).join('');
+  h='<div class="two"><button class="add" onclick="openD(\'plan\')">+ Termin</button><button class="add" onclick="openC()">+ Kategorie</button></div>';
+  h+='<div class="cal">'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<div class="h">${x}</div>`).join('');
   for(let k=0;k<off;k++)h+='<button class="x"></button>';
   for(let k=1;k<=n;k++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(k).padStart(2,'0')}`;
-   const ty=[...new Set(items.filter(i=>occurs(i,ds)).map(i=>i.type))];
-   h+=`<button class="${ds===tod?'today':''}" onclick="goDay(${y},${m},${k})">${k}<span class="dots">${ty.map(t=>ICON[t]).join('')}</span></button>`}
-  h+='</div>'}
+   const cs=[...new Set(items.filter(i=>occurs(i,ds)).map(i=>i.cat))].slice(0,4);
+   h+=`<button class="${ds===tod?'today':''}" onclick="goDay(${y},${m},${k})">${k}<span class="dots">${cs.map(c=>`<i style="background:${catOf(c).color}"></i>`).join('')}</span></button>`}
+  h+='</div><h2>Kategorien</h2><div class="chips">'+cats.map(c=>`<span class="chip"><i style="background:${c.color}"></i>${esc(c.name)}<b onclick="delC('${c.id}')">&times;</b></span>`).join('')+'</div>'}
  $('list').innerHTML=h}
 function goDay(y,m,k){cur=new Date(y,m,k);go('plan')}
 render();
