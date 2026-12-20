@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
 const d=$('d'),dc=$('dc'),dr=$('dr'),ds=$('ds'),dsh=$('dsh');
+function iso0(){const z=new Date();z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)}
 const L=(k,v)=>{try{const x=JSON.parse(localStorage.getItem(k));return x==null?v:x}catch(e){return v}};
 const DEF=[{id:'lernen',name:'Lernen',color:'#3b82f6'},{id:'sport',name:'Sport',color:'#22c55e'},{id:'termin',name:'Termin',color:'#ef4444'},{id:'sonstiges',name:'Sonstiges',color:'#f59e0b'}];
 const WDEF=[{id:'cardio',name:'Cardio'},{id:'bauch',name:'Bauch'},{id:'beine',name:'Beine'},{id:'dehnen',name:'Dehnen'}];
@@ -16,21 +17,24 @@ const PLANTS=[
 {k:'bonsaiM',n:'Ahorn-Bonsai',p:120,h:bon('#e53935','#ef6c00','#f4511e')},{k:'torii',n:'Torii-Tor',p:200,h:em('&#9961;')}];
 const plant=k=>PLANTS.find(x=>x.k===k)||PLANTS[0];
 let cats=L('cats',DEF),wcats=L('wcats',WDEF),items=L('items',[]),routines=L('routines',[]),log=L('log',[]),goal=L('goal',3),theme=L('theme',0);
-let pts=L('pts',[]),garden=L('garden',Array(12).fill(null)),pills=L('pills',{}),pillT=L('pillT','20:00'),pillMax=L('pillMax',20),pillStep=L('pillStep',5);
+const PEN=10;
+let pts=L('pts',[]),garden=L('garden',Array(12).fill(null)),pills=L('pills',{}),pillT=L('pillT','20:00'),pillMax=L('pillMax',20),pillStep=L('pillStep',5),pillStart=L('pillStart',iso0());
 const OLD={lernen:'lernen',workout:'sport',termin:'termin'};
 items.forEach(i=>{if(!i.type)i.type=(i.cat==='Workout'||i.link)?'workout':(i.time?'plan':'todo');
  if(!i.cat||['Lernen','Workout','Termin','Sonstiges'].includes(i.cat))i.cat=OLD[String(i.cat||'').toLowerCase()]||'sonstiges';
  i.notes=i.notes||'';i.len=i.len||'';i.done=i.done||{};i.wcat=i.wcat||'';i.fav=!!i.fav;i.end=i.end||''});
-let tab=localStorage.getItem('tab')||'plan',cur=new Date(),cm=new Date(),cw=new Date(),editId=null,fType='plan',wf='all',cMode='cal',scrollNow=true,wmode='vid',cmode='month',rEdit=null,rSel=[],plotSel=0,tt=0;cm.setDate(1);
+let tab=localStorage.getItem('tab')||'plan',cur=new Date(),cm=new Date(),cw=new Date(),editId=null,fType='plan',wf='all',cMode='cal',scrollNow=true,wmode='vid',cmode='month',rEdit=null,rSel=[],plotSel=0,tt=0,tmode='open';cm.setDate(1);
 const catOf=id=>cats.find(c=>c.id===id)||{name:'Ohne',color:'#9ca3af'};
 const wcatOf=id=>wcats.find(c=>c.id===id);
 const iso=x=>{const z=new Date(x);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
-const put=()=>{[['items',items],['cats',cats],['wcats',wcats],['routines',routines],['log',log],['goal',goal],['theme',theme],['pts',pts],['garden',garden],['pills',pills],['pillT',pillT],['pillMax',pillMax],['pillStep',pillStep]].forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))};
+const put=()=>{[['items',items],['cats',cats],['wcats',wcats],['routines',routines],['log',log],['goal',goal],['theme',theme],['pts',pts],['garden',garden],['pills',pills],['pillT',pillT],['pillMax',pillMax],['pillStep',pillStep],['pillStart',pillStart]].forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))};
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON={todo:'&#9989;',workout:'&#128170;',plan:'&#128197;'};
 const NAME={todo:'To-do',workout:'Workout',plan:'Termin'};
 const DN=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const bal=()=>pts.reduce((s,x)=>s+x.p,0);
+const fmt=n=>(n>0?'+':n<0?'-':'')+Math.abs(n);
+if(localStorage.getItem('pillStart')==null)put();
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function earn(ref,p,l){if(pts.some(x=>x.ref===ref))return;pts.push({d:iso(new Date()),ref:ref,p:p});toast('+'+p+' Punkte: '+l)}
 function applyTheme(){const t=THEMES[theme]||THEMES[0];document.documentElement.style.setProperty('--ac',t[0]);document.documentElement.style.setProperty('--ac2',t[1]);setIcon(t)}
@@ -50,14 +54,20 @@ function togLog(id,day){if(hasLog(id,day)){log=log.filter(l=>!(l.d===day&&l.id==
 function weekCount(){const a=monday(new Date()),s=iso(a);a.setDate(a.getDate()+6);const e=iso(a);return log.filter(l=>l.d>=s&&l.d<=e).length}
 function streak(){const s=new Set(log.map(l=>l.d));const z=new Date();if(!s.has(iso(z)))z.setDate(z.getDate()-1);let n=0;while(s.has(iso(z))){n++;z.setDate(z.getDate()-1)}return n}
 function setGoal(){const v=parseInt(prompt('Wie viele Workouts pro Woche?',goal),10);if(v>0&&v<=14){goal=v;put();render()}}
-function pillNow(){const n=new Date(),a=(pillT||'20:00').split(':').map(Number),pl=new Date(n);pl.setHours(a[0],a[1],0,0);const late=Math.max(0,Math.floor((n-pl)/36e5));return{late:late,p:Math.max(0,pillMax-pillStep*late)}}
+function pillNow(){const n=new Date(),a=(pillT||'20:00').split(':').map(Number),pl=new Date(n);pl.setHours(a[0],a[1],0,0);const late=Math.max(0,Math.floor((n-pl)/36e5));return{late:late,p:Math.max(-PEN,pillMax-pillStep*late)}}
 function takePill(){const t=iso(new Date()),r=pillNow(),n=new Date();if(pills[t])return;
  pills[t]={t:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),p:r.p};
- pts.push({d:t,ref:'pill:'+t,p:r.p});put();render();toast(r.p>0?'+'+r.p+' Punkte: Pille':'Notiert. Besser sp\u00e4t als gar nicht!')}
+ pts.push({d:t,ref:'pill:'+t,p:r.p});put();render();toast(r.p>0?fmt(r.p)+' Punkte: Pille':(r.p===0?'Notiert. Besser sp\u00e4t als gar nicht!':fmt(r.p)+' Punkte. Besser sp\u00e4t als gar nicht!'))}
 function pillUndo(){const t=iso(new Date());delete pills[t];pts=pts.filter(x=>x.ref!=='pill:'+t);put();render()}
-function pillCard(tod){const p=pills[tod];
- if(p)return `<div class="pill ok"><div>&#128138; <b>Pille genommen</b><small>um ${p.t} Uhr &middot; +${p.p} Punkte</small></div><button class="und" onclick="pillUndo()">R&uuml;ckg&auml;ngig</button></div>`;
- const r=pillNow();return `<div class="pill"><div>&#128138; <b>Pille</b><small>geplant ${esc(pillT)} Uhr &middot; jetzt ${r.p} Punkte</small></div><button class="add" onclick="takePill()">Genommen</button></div>`}
+function yday(){const z=new Date();z.setDate(z.getDate()-1);return iso(z)}
+function pillFix(){const y=yday();pts=pts.filter(x=>x.ref!=='pillmiss:'+y);pills[y]={t:'nachgetragen',p:0};put();render()}
+function settlePills(){const t=iso(new Date());let z=new Date(pillStart+'T12:00:00'),n=0,c=false;
+ while(iso(z)<t&&n++<90){const k=iso(z);if(!pills[k]&&!pts.some(x=>x.ref==='pillmiss:'+k)){pts.push({d:k,ref:'pillmiss:'+k,p:-PEN});c=true;toast('Pille nicht eingetragen: -'+PEN+' Punkte')}z.setDate(z.getDate()+1)}
+ if(c)put()}
+function pillCard(tod){const p=pills[tod],y=yday(),miss=pts.some(x=>x.ref==='pillmiss:'+y);
+ const fix=miss?`<div class="note" style="margin:0 6px 8px">Gestern fehlt die Pille (-${PEN}). <button class="und" onclick="pillFix()">Nachtragen (0 Punkte)</button></div>`:'';
+ if(p)return `<div class="pill ok"><div>&#128138; <b>Pille genommen</b><small>um ${esc(p.t)} Uhr &middot; ${fmt(p.p)} Punkte</small></div><button class="und" onclick="pillUndo()">R&uuml;ckg&auml;ngig</button></div>${fix}`;
+ const r=pillNow();return `<div class="pill"><div>&#128138; <b>Pille</b><small>geplant ${esc(pillT)} Uhr &middot; jetzt ${fmt(r.p)} Punkte</small></div><button class="add" onclick="takePill()">Genommen</button></div>${fix}`}
 function savePill(){const t=$('s_t').value,m=parseInt($('s_m').value,10),s=parseInt($('s_s').value,10);if(t)pillT=t;if(m>0)pillMax=m;if(s>=0)pillStep=s;put();render()}
 function openD(type,it,time){editId=it?it.id:null;fType=it?it.type:type;
  const w=fType==='workout',p=fType==='plan';
@@ -86,7 +96,8 @@ function delC(id){if(confirm('Kategorie l\u00f6schen?')){cats=cats.filter(c=>c.i
 function delW(id){if(confirm('Kategorie l\u00f6schen?')){wcats=wcats.filter(c=>c.id!==id);if(wf===id)wf='all';put();render()}}
 function setWf(x){wf=x;render()}
 function fav(id){const i=items.find(x=>x.id===id);i.fav=!i.fav;put();render()}
-function tog(id,day){const i=items.find(x=>x.id===id),k=key(i,day);i.done[k]=!i.done[k];if(i.done[k]&&i.type==='todo')earn('t:'+id+':'+k,5,'To-do');put();render()}
+function tog(id,day){const i=items.find(x=>x.id===id),k=key(i,day);i.done[k]=!i.done[k];if(i.type==='todo'){if(i.done[k]){i.doneAt=Date.now();earn('t:'+id+':'+k,5,'To-do')}else delete i.doneAt}put();render()}
+function setT(m){tmode=m;render()}
 function del(id){if(confirm('L\u00f6schen?')){items=items.filter(x=>x.id!==id);put();render()}}
 function openR(id){rEdit=id||null;const r=routines.find(x=>x.id===id);rSel=r?r.vids.slice():[];$('r_n').value=r?r.name:'';pickHtml();dr.showModal()}
 function pickHtml(){const v=items.filter(i=>i.type==='workout').sort((a,b)=>b.id-a.id);
@@ -110,7 +121,7 @@ function buy(k){const x=plant(k);if(bal()<x.p){toast('Zu wenig Punkte');return}
 function expandCost(){return 40+20*(garden.length/4-3)}
 function expand(){const c=expandCost();if(bal()<c){toast('Zu wenig Punkte');return}
  for(let k=0;k<4;k++)garden.push(null);pts.push({d:iso(new Date()),ref:'buy:'+Date.now(),p:-c});put();render();toast('Neues Beet!')}
-async function exportData(){const data=JSON.stringify({v:3,items,cats,wcats,routines,log,goal,theme,pts,garden,pills,pillT,pillMax,pillStep});
+async function exportData(){const data=JSON.stringify({v:3,items,cats,wcats,routines,log,goal,theme,pts,garden,pills,pillT,pillMax,pillStep,pillStart});
  const name='planer-backup-'+iso(new Date())+'.json';
  try{const f=new File([data],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Planer Backup'});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -119,7 +130,7 @@ function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
  r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.items))throw 0;
   if(!confirm('Aktuelle Daten durch das Backup ersetzen?'))return;
   items=o.items;cats=o.cats||DEF;wcats=o.wcats||WDEF;routines=o.routines||[];log=o.log||[];goal=o.goal||3;theme=o.theme||0;
-  pts=o.pts||[];garden=o.garden||Array(12).fill(null);pills=o.pills||{};pillT=o.pillT||'20:00';pillMax=o.pillMax||20;pillStep=o.pillStep==null?5:o.pillStep;
+  pts=o.pts||[];garden=o.garden||Array(12).fill(null);pills=o.pills||{};pillT=o.pillT||'20:00';pillMax=o.pillMax||20;pillStep=o.pillStep==null?5:o.pillStep;pillStart=o.pillStart||iso(new Date());
   put();location.reload()}catch(e){alert('Diese Datei ist kein g\u00fcltiges Backup.')}};
  r.readAsText(f);inp.value=''}
 const trange=i=>i.time?i.time+(i.end?'&ndash;'+i.end:''):'';
@@ -136,14 +147,16 @@ function card(i,day){const wo=i.type==='workout',ok=wo?hasLog(i.id,day):!!i.done
 function rcard(r,day){const vs=r.vids.map(id=>items.find(i=>i.id===id)).filter(Boolean),tot=vs.reduce((s,i)=>s+(parseInt(i.len,10)||0),0),ok=hasLog(r.id,day);
  const rows=vs.map((i,k)=>{const id=i.link?ytId(i.link):null;return `<a class="rv" href="${esc(i.link||'#')}" target="_blank" rel="noopener">${id?`<img loading="lazy" src="https://img.youtube.com/vi/${id}/mqdefault.jpg" alt="">`:'<span class="ph">&#9654;</span>'}<div><b>${k+1}. ${esc(i.title)}</b><small>${i.len?esc(i.len)+' Min':''}</small></div></a>`}).join('');
  return `<div class="card ${ok?'done':''}"><input type="checkbox" ${ok?'checked':''} onchange="togLog('${r.id}','${day}')"><div class="body"><div class="t" onclick="openR('${r.id}')">&#128260; ${esc(r.name)}</div><div class="meta">${vs.length} Videos${tot?' &middot; '+tot+' Min':''}</div>${rows}</div><div class="side"><button class="del" onclick="delR('${r.id}')">&#128465;</button></div></div>`}
-const empty=t=>`<div class="empty">${t}</div>`;
+const empty=t=>`<div class="empty">&#127807;<br>${t}</div>`;
+const when=t=>t?new Date(t).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+function dcard(i){return `<div class="card done"><div class="body"><div class="t">${esc(i.title)}</div><div class="meta">${i.doneAt?'erledigt '+when(i.doneAt):'erledigt'}</div></div><div class="side"><button class="und" onclick="tog(${i.id},'${iso(new Date())}')">&#8617; Zur&uuml;ckholen</button><button class="del" onclick="del(${i.id})">&#128465;</button></div></div>`}
 const sh=i=>parseInt(i.time.slice(0,2),10);
 const eh=i=>i.end?parseInt(i.end.slice(0,2),10)-(i.end.slice(3)==='00'?1:0):sh(i);
 function render(){
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  const nav=tab==='plan'||tab==='cal';
  $('prev').style.visibility=$('next').style.visibility=$('tdy').style.visibility=nav?'visible':'hidden';
- $('bal').textContent=bal();
+ settlePills();$('bal').textContent=bal();
  const tod=iso(new Date());let h='';
  if(tab==='plan'){const day=iso(cur);
   $('title').textContent=cur.toLocaleDateString('de-DE',{weekday:'long'});
@@ -159,8 +172,10 @@ function render(){
   h+='</div>'}
  else if(tab==='todo'){$('title').textContent='To-dos';$('sub').textContent='Jedes erledigte To-do bringt 5 Punkte';
   const l=items.filter(i=>i.type==='todo').sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
-  const op=l.filter(i=>!i.done[key(i,tod)]),dn=l.filter(i=>i.done[key(i,tod)]);
-  h='<button class="add" onclick="openD(\'todo\')">+ Neues To-do</button>'+(l.length?(op.map(i=>card(i,tod)).join('')+(dn.length?'<h2>Erledigt</h2>'+dn.map(i=>card(i,tod)).join(''):'')):empty('Keine To-dos.'))}
+  const op=l.filter(i=>!i.done[key(i,tod)]),dn=l.filter(i=>i.done[key(i,tod)]).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  h=`<div class="seg"><button class="${tmode==='open'?'on':''}" onclick="setT('open')">Offen (${op.length})</button><button class="${tmode==='done'?'on':''}" onclick="setT('done')">Erledigt (${dn.length})</button></div>`;
+  if(tmode==='open')h+='<button class="add" style="margin:8px 0" onclick="openD(\'todo\')">+ Neues To-do</button>'+(op.length?op.map(i=>card(i,tod)).join(''):empty('Alles erledigt. Gut gemacht!'));
+  else h+=(dn.length?dn.slice(0,30).map(dcard).join('')+(dn.length>30?'<div class="note" style="text-align:center">Es werden die letzten 30 angezeigt.</div>':''):empty('Noch nichts erledigt.'))}
  else if(tab==='workout'){$('title').textContent='Workouts';$('sub').textContent='Videos, Routinen und Wochenziel';
   const n=weekCount(),dots=Array.from({length:Math.min(goal,14)},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('');
   h=`<div class="goal" style="margin-top:18px" onclick="setGoal()"><div><b>${n}/${goal}</b><small>diese Woche</small></div><div class="pr">${dots}</div><div class="streak">&#128293; ${streak()}</div></div>`;
@@ -177,9 +192,9 @@ function render(){
   else{h+='<button class="add" onclick="openR()">+ Neue Routine</button>'+(routines.length?routines.map(r=>rcard(r,tod)).join(''):empty('Noch keine Routinen. Kombiniere mehrere Videos zu einem Ablauf.'))}}
  else if(tab==='garden'){$('title').textContent='Garten';$('sub').textContent='Sammle Punkte und gestalte deinen Garten';
   const earned=pts.filter(x=>x.d===tod&&x.p>0).reduce((s,x)=>s+x.p,0);
-  h=`<div class="goal" style="margin-top:18px"><div><b>&#129689; ${bal()}</b><small>Punkte</small></div><div style="flex:1;font-size:12px;color:var(--mu)">Heute +${earned}<br>To-do +5 &middot; Workout +10 &middot; Routine +15 &middot; Pille bis +${pillMax}</div></div>`;
+  h=`<div class="goal" style="margin-top:18px"><div><b>&#129689; ${bal()}</b><small>Punkte</small></div><div style="flex:1;font-size:12px;color:var(--mu)">Heute +${earned}<br>To-do +5 &middot; Workout +10 &middot; Routine +15<br>Pille +${pillMax} bis -${PEN}</div></div>`;
   h+=pillCard(tod);
-  h+='<div class="garden">'+garden.map((k,i)=>k?`<div class="plot" onclick="openPlot(${i})">${plant(k).h}</div>`:`<div class="plot free" onclick="openPlot(${i})">+</div>`).join('')+'</div>';
+  h+=`<div class="scene"><svg class="sky" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice"><circle cx="335" cy="40" r="20" style="fill:var(--sun)"/><g style="fill:var(--cloud)"><ellipse cx="70" cy="36" rx="30" ry="10"/><ellipse cx="94" cy="30" rx="20" ry="9"/><ellipse cx="215" cy="22" rx="26" ry="8"/><ellipse cx="236" cy="18" rx="14" ry="6"/></g><path d="M0 102Q60 58 140 92T280 88T400 82V130H0Z" style="fill:var(--hill1)"/><path d="M0 118Q90 86 190 110T400 102V130H0Z" style="fill:var(--g1)"/></svg><div class="fence"></div><div class="butter">&#129419;</div><div class="lawn">`+garden.map((k,i)=>`<div class="slot ${Math.floor(i/4)%2?'off':''} ${k?'':'free'}" onclick="openPlot(${i})">${k?plant(k).h:'<div class="mound">+</div>'}</div>`).join('')+`</div><div class="edge">&#127807; &#127804; &#127811; &#127807; &#127804; &#127811; &#127807;</div></div>`;
   h+=`<button class="add" style="margin-top:14px" onclick="expand()">+ Beet erweitern (${expandCost()} Punkte)</button>`}
  else{const seg=`<div class="seg"><button class="${cmode==='month'?'on':''}" onclick="setCal('month')">Monat</button><button class="${cmode==='week'?'on':''}" onclick="setCal('week')">Woche</button></div>`;
   const btn='<div class="two"><button class="add" onclick="openD(\'plan\')">+ Termin</button><button class="add" onclick="openC(\'cal\')">+ Kategorie</button></div>';
