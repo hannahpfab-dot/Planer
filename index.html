@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-title" content="Planer">
 <meta name="theme-color" content="#7c5cff">
 <title>Planer</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head><body>
 <header><div class="top"><span>&#10022; Planer</span><button class="coin" onclick="go('garden')">&#129689; <b id="bal">0</b></button><button class="gear" onclick="openS()">&#9881;</button></div>
 <div class="nav"><button id="prev" onclick="shift(-1)">&#8249;</button>
@@ -31,7 +31,7 @@
 <div id="r_c"><label id="c_lab">Kategorie</label><select id="f_c"></select></div>
 <label>Notiz (optional)</label><input id="f_n" placeholder="z.B. 3 x 12 Wiederholungen">
 <div id="r_r"><label>Wiederholen</label><select id="f_r"><option value="">Nie</option><option value="d">T&auml;glich</option><option value="w">W&ouml;chentlich</option></select></div>
-<div class="btns"><button onclick="d.close()">Abbrechen</button><button class="ok" onclick="save()">Speichern</button></div>
+<div class="btns"><button onclick="d.close()">Abbrechen</button><button id="f_del" class="danger" onclick="delCur()">L&ouml;schen</button><button class="ok" onclick="save()">Speichern</button></div>
 </form></dialog>
 <dialog id="dc"><form method="dialog" onsubmit="return false">
 <h1 id="c_h" style="font-size:19px">Neue Kategorie</h1>
@@ -54,7 +54,7 @@
 </form></dialog>
 <dialog id="ds"><form method="dialog" onsubmit="return false">
 <h1 style="font-size:19px">Einstellungen</h1>
-<label>Design-Farbe</label><div id="sws"></div>
+<label>Design</label><div id="sws"></div>
 <label>Pille: geplante Uhrzeit</label><input type="time" id="s_t" onchange="savePill()">
 <div class="row"><div><label>Max. Punkte</label><input type="number" id="s_m" min="1" inputmode="numeric" onchange="savePill()"></div><div><label>Abzug pro Stunde</label><input type="number" id="s_s" min="0" inputmode="numeric" onchange="savePill()"></div></div>
 <div class="note">Bis 59 Minuten nach der geplanten Zeit gibt es die vollen Punkte, danach f&uuml;r jede volle Stunde Versp&auml;tung den Abzug, h&ouml;chstens aber -10. Wird die Pille bis zum n&auml;chsten Tag gar nicht eingetragen, gibt es -10. Die Punkte sind nur ein Spiel: Nimm die Pille immer, auch wenn du sp&auml;t dran bist, und beachte bei Versp&auml;tung die Packungsbeilage.</div>
@@ -64,5 +64,5 @@
 <div class="note">Exportieren speichert alle Daten (auch Punkte und Garten) als Datei, z.B. in &bdquo;Dateien&ldquo;. Importieren ersetzt die aktuellen Daten.</div>
 <div class="btns"><button onclick="ds.close()">Schlie&szlig;en</button></div>
 </form></dialog>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body></html>
