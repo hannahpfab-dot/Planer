@@ -1,0 +1,24 @@
+
+.bar{height:12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);overflow:hidden;margin-bottom:4px}
+.bar i{display:block;height:100%;background:var(--ac2)}
+.lvl b{font-family:var(--tw)}
+.gi.flat .gsh{display:none}
+.rip{transform-box:fill-box;transform-origin:50% 50%;animation:rip 3s ease-out infinite}
+@keyframes rip{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.lamp{opacity:.25}
+.night .lamp{opacity:.9;animation:flick 3s ease-in-out infinite}
+@keyframes flick{50%{opacity:.6}}
+.fbar input{margin-top:10px}
+.cmp{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.cmp span{flex:1}.cmp b{width:34px;text-align:right}.cmp em{font-style:normal;width:70px;font-weight:700}
+.up{color:#3f8f4f}.dn{color:#d1495b}
+.chart{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:10px;box-shadow:var(--sh);margin:10px 0}
+.chart svg{width:100%;height:auto;display:block}
+.legend{font-size:11px;color:var(--mu);margin-top:4px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.bdg{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:2px 2px 0 var(--ink);font-size:12px}
+.bdg i{display:block;font-style:normal;font-size:30px}
+.bdg small{display:block;color:var(--mu);font-size:10px}
+.bdg.lock{opacity:.45;filter:grayscale(1);box-shadow:none}
+.prow{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.prow span{flex:1}.prow b.pos{color:#3f8f4f}.prow b.neg{color:#d1495b}

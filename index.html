@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#7c5cff">
 <title>Planer</title>
 <link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="extra.css?v=6">
 </head><body>
-<header><div class="top"><span>&#10022; Planer</span><button class="coin" onclick="go('garden')">&#129689; <b id="bal">0</b></button><button class="gear" onclick="openS()">&#9881;</button></div>
+<header><div class="top"><span>&#10022; Planer</span><button class="coin" onclick="openPts()">&#129689; <b id="bal">0</b></button><button class="gear" onclick="openS()">&#9881;</button></div>
 <div class="nav"><button id="prev" onclick="shift(-1)">&#8249;</button>
 <div><h1 id="title"></h1><small id="sub"></small><div class="orn">&#10047; &#10022; &#10047;</div></div>
 <button id="next" onclick="shift(1)">&#8250;</button></div>
@@ -62,7 +63,14 @@
 <div class="row"><button class="sbtn" onclick="exportData()">&#11015; Exportieren</button><button class="sbtn" onclick="$('imp').click()">&#11014; Importieren</button></div>
 <input id="imp" type="file" accept=".json,application/json" style="display:none" onchange="importData(this)">
 <div class="note">Exportieren speichert alle Daten (auch Punkte und Garten) als Datei, z.B. in &bdquo;Dateien&ldquo;. Importieren ersetzt die aktuellen Daten.</div>
+<div id="bkbox"></div>
 <div class="btns"><button onclick="ds.close()">Schlie&szlig;en</button></div>
 </form></dialog>
+<dialog id="dpt"><form method="dialog" onsubmit="return false">
+<h1 style="font-size:19px">Punkte heute</h1>
+<div id="ptbody"></div>
+<div class="btns"><button onclick="$('dpt').close()">Schlie&szlig;en</button></div>
+</form></dialog>
 <script src="app.js?v=5"></script>
+<script src="features.js?v=6"></script>
 </body></html>
