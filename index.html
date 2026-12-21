@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="extra.css?v=6">
 <link rel="stylesheet" href="extra2.css?v=7">
 <link rel="stylesheet" href="extra3.css?v=8">
+<link rel="stylesheet" href="extra4.css?v=9">
 </head><body>
 <header><div class="top"><span>&#10022; Planer</span><button class="coin" onclick="openPts()">&#129689; <b id="bal">0</b></button><button class="gear" onclick="openS()">&#9881;</button></div>
 <div class="nav"><button id="prev" onclick="shift(-1)">&#8249;</button>
@@ -24,6 +25,7 @@
 <button data-t="cal" onclick="go('cal')"><b>&#128197;</b>Kalender</button>
 <button data-t="garden" onclick="go('garden')"><b>&#127795;</b>Garten</button>
 <button data-t="stats" onclick="go('stats')"><b>&#128202;</b>R&uuml;ckblick</button>
+<button data-t="geld" onclick="go('geld')"><b>&#128176;</b>Geld</button>
 </nav>
 <dialog id="d"><form method="dialog" onsubmit="return false">
 <h1 id="dt" style="font-size:19px"></h1>
@@ -95,8 +97,14 @@
 <div id="fl_body"></div>
 <div class="btns"><button onclick="flSet('reset')">Zur&uuml;cksetzen</button><button class="ok" onclick="$('dfl').close()">Fertig</button></div>
 </form></dialog>
+<dialog id="dgf"><form method="dialog" onsubmit="return false">
+<h1 id="gfh" style="font-size:19px"></h1>
+<div id="gfb"></div>
+<div class="btns"><button onclick="$('dgf').close()">Abbrechen</button><button id="gfx" class="danger" onclick="gfDelete()">L&ouml;schen</button><button class="ok" onclick="gfSave()">Speichern</button></div>
+</form></dialog>
 <script src="app.js?v=5"></script>
 <script src="features.js?v=6"></script>
 <script src="features2.js?v=7"></script>
 <script src="features3.js?v=8"></script>
+<script src="features4.js?v=9"></script>
 </body></html>
